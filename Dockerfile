@@ -38,6 +38,9 @@ COPY scripts/install_channel_dependencies.py scripts/
 COPY --from=webui-builder /app/nanobot/web/dist/ nanobot/web/dist/
 RUN NANOBOT_SKIP_WEBUI_BUILD=1 uv pip install --python "$VIRTUAL_ENV/bin/python" --no-cache --no-deps .
 
+# zh-CN patch: Chinese descriptions for /help slash commands (local addition).
+COPY docker/sitecustomize.py "$VIRTUAL_ENV/lib/python3.12/site-packages/sitecustomize.py"
+
 ARG NANOBOT_CHANNELS=whatsapp
 RUN for channel in $(printf '%s' "$NANOBOT_CHANNELS" | tr ',' ' '); do \
         python -m scripts.install_channel_dependencies "$channel"; \
